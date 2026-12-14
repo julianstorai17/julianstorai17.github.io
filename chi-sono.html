@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chi sono — Julian Storai</title>
+<meta name="description" content="Julian Storai, communication designer a Prato. Social media management, brand identity, editoria, illustrazione.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Chi sono — Julian Storai">
+<meta property="og:description" content="Julian Storai, communication designer a Prato. Social media management, brand identity, editoria, illustrazione.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/heros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heros-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('is-entering')</script>
+</head>
+<body data-page="chi-sono">
+<div class="curtain" aria-hidden="true"></div>
+<main id="top">
+<header class="phead grid">
+  <p class="lbl ln"><b>(01)</b><span class="it">Chi sono</span><span class="en">About</span></p>
+  <h1 class="giant" data-split="chars">Julian Storai<i class="ast"></i></h1>
+</header>
+<section class="about grid">
+  <figure class="about-photo">
+    <span class="reveal"><img src="img/julian.jpg" alt="Ritratto di Julian Storai" style="object-position:50% 40%" data-speed="-0.05"></span>
+  </figure>
+  <div class="about-txt fade">
+    <div class="cols">
+      <p class="sm just"><span class="it">Ho iniziato con la grafica al liceo e sto concludendo Communication Design all'Istituto Modartech. Lavorare con i clienti mi ha insegnato a leggere un brief e ad adattarmi al linguaggio di ogni progetto, senza perdere il mio segno.</span><span class="en">I started with graphic design in high school and I'm completing Communication Design at Istituto Modartech. Working with clients taught me to read a brief and adapt to each project's language, without losing my own mark.</span></p>
+      <p class="sm just"><span class="it">Do il meglio a contatto diretto con chi un progetto lo fonda o lo cura: ristoranti, cantine, sport, piccoli brand.</span><span class="en">I do my best work in direct contact with the people who found or curate a project: restaurants, wineries, sport, small brands.</span></p>
+    </div>
+    <div class="hero-cta"><a class="btn solid" href="lavori.html"><span class="it">Guarda i lavori</span><span class="en">See the work</span> <i><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></i></a></div>
+  </div>
+</section>
+<section class="sec grid" aria-labelledby="tl-title">
+  <div class="sec-head">
+    <p class="lbl ln"><b>(02)</b><span class="it">Percorso</span><span class="en">Path</span></p>
+    <h2 class="huge" id="tl-title" data-split="chars"><span class="it">Il percorso</span><span class="en">The path</span></h2>
+  </div>
+  <!-- le tappe si modificano in data.js (PERCORSO) -->
+  <ol class="tl" id="timeline"></ol>
+</section>
+<section class="sec grid" aria-labelledby="svc-title">
+  <div class="sec-head">
+    <p class="lbl ln"><b>(03)</b><span class="it">Cosa faccio</span><span class="en">What I do</span></p>
+    <h2 class="huge" id="svc-title" data-split="chars"><span class="it">Servizi</span><span class="en">Services</span></h2>
+  </div>
+  <ol class="svc" id="sectors"></ol>
+</section>
+</main>
+<div data-cta></div>
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

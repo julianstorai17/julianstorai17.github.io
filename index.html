@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julian Storai — Communication Designer</title>
+<meta name="description" content="Julian Storai, communication designer a Prato. Social media management, brand identity, editoria, illustrazione.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Julian Storai — Communication Designer">
+<meta property="og:description" content="Julian Storai, communication designer a Prato. Social media management, brand identity, editoria, illustrazione.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/heros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heros-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('is-entering')</script>
+</head>
+<body data-page="home">
+<div class="curtain" aria-hidden="true"></div>
+<main id="top">
+<section class="hero grid" aria-label="Julian Storai, communication designer">
+  <div class="hero-top ln">
+    <p class="c1 lbl fade"><b>(01)</b><span>Communication designer<br><span class="grey">Prato, <span class="it">Toscana</span><span class="en">Tuscany</span></span></span></p>
+    <ul class="c3 sm fade" style="--d:220ms" id="hero-sectors"></ul>
+  </div>
+  <div class="hero-mid">
+    <div class="hero-side">
+      <p class="slogan fade" style="--d:350ms"><span class="it">Trasformo idee complesse in soluzioni visive intuitive, coniugando estetica e funzionalità per creare esperienze che lasciano il segno.</span><span class="en">I turn complex ideas into intuitive visual solutions, combining aesthetics and function to create experiences that leave a mark.</span></p>
+      <div class="hero-cta fade" style="--d:500ms">
+        <a class="btn solid" href="lavori.html"><span class="it">Guarda i lavori</span><span class="en">See the work</span> <i><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></i></a>
+        <a class="btn" href="contatti.html"><span class="it">Lavoriamo insieme</span><span class="en">Let's work together</span> <i><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></i></a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <span class="reveal" style="--d:250ms"><img src="img/julian-ritratto.jpg" alt="Julian Storai" width="720" height="757" data-speed="0.05"></span>
+    </figure>
+    <p class="hero-scroll sm fade" style="--d:700ms"><span class="it">Scorri</span><span class="en">Scroll</span> <i><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11.5M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></i></p>
+  </div>
+  <h1 class="hero-name giant" style="--d:450ms"><span data-split="chars">Julian</span> <span data-split="chars">Storai<i class="ast"></i></span></h1>
+</section>
+
+<div class="ticker" aria-label="Clienti e progetti">
+  <p class="ticker-lbl lbl"><b>(02)</b><span class="it">Clienti e progetti</span><span class="en">Clients &amp; projects</span></p>
+  <div class="ticker-track" id="ticker" data-mq="1" aria-hidden="true"></div>
+</div>
+
+<section class="strip-wrap" aria-label="Dettagli dai lavori">
+  <p class="lbl strip-lbl"><b>(03)</b><span class="it">Dettagli dai lavori</span><span class="en">Details from the work</span></p>
+  <div class="strip" id="strip" data-mq="-1"></div>
+</section>
+
+<section class="sec grid" aria-labelledby="svc-title">
+  <div class="sec-head">
+    <p class="lbl ln"><b>(04)</b><span class="it">Cosa faccio</span><span class="en">What I do</span></p>
+    <h2 class="huge" id="svc-title" data-split="chars"><span class="it">Servizi</span><span class="en">Services</span></h2>
+    <p class="sec-note sm grey fade"><span class="it">Scegli un settore per vedere i lavori.</span><span class="en">Pick a sector to see the work.</span></p>
+  </div>
+  <!-- i settori e i loro testi si modificano in data.js (CATEGORIE) -->
+  <ol class="svc" id="sectors"></ol>
+</section>
+
+</main>
+<div data-cta></div>
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
