@@ -17,7 +17,7 @@
    - attivita: le voci di "Cosa ho fatto" (facoltativo). Ogni voce è
                { titolo: { it, en }, testo: { it, en }, img: ['foto.jpg'] }
                Se la lista è vuota la sezione non compare.
-   - img:      foto in img/works/: la prima è la copertina.
+   - img:      foto caricate nella cartella principale del sito: la prima è la copertina.
                Nella pagina del lavoro le foto si vedono intere, senza tagli.
    I testi vanno sempre in due lingue: { it: '...', en: '...' }
    ============================================================ */

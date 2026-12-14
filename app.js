@@ -39,7 +39,7 @@
   var handle = function (url) { var m = /instagram\.com\/([^\/?#]+)/.exec(url || ''); return m ? '@' + m[1] : 'Instagram'; };
   var igAccount = function (p) { return p.account ? '<a class="ig" href="' + p.account + '" target="_blank" rel="noopener">' + IGICON + '<span class="ul">' + esc(handle(p.account)) + '</span> ↗</a>' : ''; };
   var igPost = function (p) { return p.post ? '<a class="ig" href="' + p.post + '" target="_blank" rel="noopener"><span class="ul">' + T('Vedi il post', 'See the post') + '</span> ↗</a>' : ''; };
-  var pic = function (f, alt) { return f ? '<img src="img/works/' + f + '" alt="' + esc(alt || '') + '" loading="lazy">' : '<span class="ph">' + T('Immagini in arrivo', 'Images coming soon') + '</span>'; };
+  var pic = function (f, alt) { return f ? '<img src="' + f + '" alt="' + esc(alt || '') + '" loading="lazy">' : '<span class="ph">' + T('Immagini in arrivo', 'Images coming soon') + '</span>'; };
   var cover = function (list) { for (var i = 0; i < list.length; i++) if (list[i].img && list[i].img.length) return list[i].img[0]; return null; };
 
   /* ======================= CORNICE ======================= */
@@ -93,7 +93,7 @@
       list.forEach(function (p) { p.img.forEach(function (f) { if (imgs.indexOf(f) < 0) imgs.push(f); }); });
       return '<li><a class="sc ln" href="settore.html#' + c.id + '" style="--d:' + (i * 90) + 'ms">' +
         '<span class="sc-top"><b>' + pad(i + 1) + '</b><i class="spin"></i></span>' +
-        '<span class="sc-im" data-cycle>' + (imgs.length ? imgs.map(function (f, k) { return '<img' + (k === i % imgs.length ? ' class="on"' : '') + ' src="img/works/' + f + '" alt="" loading="lazy">'; }).join('') : '<span class="ph">' + T('In arrivo', 'Coming soon') + '</span>') + '</span>' +
+        '<span class="sc-im" data-cycle>' + (imgs.length ? imgs.map(function (f, k) { return '<img' + (k === i % imgs.length ? ' class="on"' : '') + ' src="' + f + '" alt="" loading="lazy">'; }).join('') : '<span class="ph">' + T('In arrivo', 'Coming soon') + '</span>') + '</span>' +
         '<span class="sc-t">' + bi(c) + '</span>' +
         '<span class="sc-p">' + bi(c.testo) + '</span>' +
         '<span class="sc-go"><span>' + (list.length ? count(list.length) : T('In arrivo', 'Coming soon')) + '</span><span class="arr">' + ARR + '</span></span>' +
@@ -106,7 +106,7 @@
     var url = 'progetto.html#' + p.slug;
     return '<article class="fc">' +
       '<a class="fc-im" href="' + url + '"' + (from ? ' data-from="' + from + '"' : '') + ' aria-label="' + esc(p.titolo) + '"><span class="reveal" style="--d:' + (i % 3 * 120) + 'ms">' + pic(p.img[0], p.titolo) +
-        (p.img[1] ? '<img class="alt" src="img/works/' + p.img[1] + '" alt="" loading="lazy">' : '') + '</span>' +
+        (p.img[1] ? '<img class="alt" src="' + p.img[1] + '" alt="" loading="lazy">' : '') + '</span>' +
         '<span class="go">' + T('Apri il progetto', 'Open project') + ' ' + ARR + '</span></a>' +
       '<div class="fc-cap ln" style="--d:' + (i % 3 * 120 + 150) + 'ms"><span class="n">' + pad(i + 1) + '</span><h3><a href="' + url + '"' + (from ? ' data-from="' + from + '"' : '') + '>' + esc(p.titolo) + '</a></h3><span class="yr">' + year(p.anno) + '</span></div>' +
       '<p class="fc-foot"><span>' + esc(p.cliente || '') + '</span>' + igAccount(p) + '</p>' +
@@ -123,7 +123,7 @@
     document.getElementById('ticker').innerHTML = set + set;
     /* striscia di dettagli dai lavori: scorre da sola, ogni immagine apre il suo lavoro */
     var shots = [];
-    PROGETTI.forEach(function (p) { p.img.forEach(function (f) { shots.push('<a href="progetto.html#' + p.slug + '" data-label="' + esc(p.titolo) + '"><img src="img/works/' + f + '" alt="' + esc(p.titolo) + '" loading="lazy"><span>' + esc(p.titolo) + '</span></a>'); }); });
+    PROGETTI.forEach(function (p) { p.img.forEach(function (f) { shots.push('<a href="progetto.html#' + p.slug + '" data-label="' + esc(p.titolo) + '"><img src="' + f + '" alt="' + esc(p.titolo) + '" loading="lazy"><span>' + esc(p.titolo) + '</span></a>'); }); });
     var row = '<div class="mq-set">' + shots.join('') + '</div>';
     document.getElementById('strip').innerHTML = row + row;
   }
@@ -136,7 +136,7 @@
         '<span class="sr-n">' + pad(i + 1) + '</span>' +
         '<span class="sr-t">' + bi(c) + '<i class="ast"></i></span>' +
         '<span class="sr-p">' + bi(c.testo) + '<b>' + (list.length ? count(list.length) : T('In arrivo', 'Coming soon')) + '</b></span>' +
-        '<span class="sr-th">' + list.filter(function (p) { return p.img.length; }).slice(0, 3).map(function (p) { return '<span><img src="img/works/' + p.img[0] + '" alt="" loading="lazy"></span>'; }).join('') + '</span>' +
+        '<span class="sr-th">' + list.filter(function (p) { return p.img.length; }).slice(0, 3).map(function (p) { return '<span><img src="' + p.img[0] + '" alt="" loading="lazy"></span>'; }).join('') + '</span>' +
         '<span class="sr-go">' + ARR + '</span></a>';
     }).join('');
     document.getElementById('index').innerHTML = PROGETTI.map(function (p, i) {
@@ -176,7 +176,7 @@
     var used = []; acts.forEach(function (a) { (a.img || []).forEach(function (f) { used.push(f); }); });
     var gallery = p.img.slice(1).filter(function (f) { return used.indexOf(f) < 0; });
     /* nella pagina del lavoro le immagini si vedono intere e ferme */
-    var whole = function (f, alt, d) { return '<figure class="whole reveal still" style="--d:' + (d || 0) + 'ms"><img src="img/works/' + f + '" alt="' + esc(alt) + '" loading="lazy"></figure>'; };
+    var whole = function (f, alt, d) { return '<figure class="whole reveal still" style="--d:' + (d || 0) + 'ms"><img src="' + f + '" alt="' + esc(alt) + '" loading="lazy"></figure>'; };
     var para = function (l, a, b, cls) { return p.testo[l].slice(a, b).map(function (t) { return '<p class="' + l + (cls ? ' ' + cls : '') + '">' + esc(t) + '</p>'; }).join(''); };
 
     var meta = [];
